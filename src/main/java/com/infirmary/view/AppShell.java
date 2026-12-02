@@ -29,6 +29,7 @@ public class AppShell extends BorderPane {
                 onLogout.run();
             }
         });
+        sidebar.getStyleClass().add("fancy-sidebar");
         setLeft(sidebar);
         show(Sidebar.Page.DASHBOARD);
     }

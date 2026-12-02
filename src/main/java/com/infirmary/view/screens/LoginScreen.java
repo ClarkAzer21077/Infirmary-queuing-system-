@@ -9,8 +9,6 @@ import com.infirmary.view.components.Theme;
 import com.infirmary.view.gateway.ClinicException;
 import com.infirmary.view.gateway.ClinicGateway;
 
-import javafx.beans.binding.Bindings;
-import javafx.beans.binding.NumberBinding;
 import javafx.geometry.Pos;
 import javafx.scene.Group;
 import javafx.scene.Node;
@@ -27,11 +25,9 @@ import javafx.scene.paint.Color;
 import javafx.scene.shape.Circle;
 import javafx.scene.shape.Rectangle;
 import javafx.scene.shape.Shape;
+import javafx.scene.transform.Scale;
 
-/**
- * The sign-in page. It is laid out on a fixed 740 x 427 canvas (the size of the
- * mockup) that scales to fit the window, so it always looks like the design.
- */
+/** The sign-in page. It fills any window size while keeping the design's proportions. */
 public class LoginScreen extends StackPane {
     private static final double W = 740;
     private static final double H = 427;
@@ -42,34 +38,35 @@ public class LoginScreen extends StackPane {
     private final PasswordField passwordField = new PasswordField();
     private final Label errorLabel = new Label();
 
+    private final Pane canvas = new Pane();
+    private final Group art;
+    private final Group brand;
+    private final Group form;
+
     /** onSuccess receives the display name of the logged-in user. */
     public LoginScreen(ClinicGateway gateway, Consumer<String> onSuccess) {
         this.gateway = gateway;
         this.onSuccess = onSuccess;
         getStyleClass().add("login-root");
-
-        Pane canvas = new Pane();
         canvas.getStyleClass().add("login-canvas");
-        canvas.setMinSize(W, H);
-        canvas.setPrefSize(W, H);
-        canvas.setMaxSize(W, H);
-        canvas.setClip(new Rectangle(W, H));
 
-        // Background art: a teal cloud with a slightly offset yellow cloud on top.
-        canvas.getChildren().add(cloud(-40, -8, Color.web("#48BFC9")));
-        canvas.getChildren().add(cloud(0, 0, Color.web("#FFDD57")));
+        // Background art
+        art = new Group(
+                cloud(-40, -8, Color.web("#48BFC9")),
+                cloud(0, 0, Color.web("#FFDD57")));
 
-        // Left side: logo, name, tagline.
+        // Left side
         Node logo = loadLogo();
-        logo.relocate(63, 50);
+        logo.relocate(43, 44);
         Label wordmark = new Label("MediQu");
         wordmark.getStyleClass().add("login-wordmark");
-        wordmark.relocate(54, 222);
+        wordmark.relocate(58, 222);
         Label tagline = new Label("A clinic appointment queuing system");
         tagline.getStyleClass().add("login-tagline");
         tagline.relocate(58, 286);
+        brand = new Group(logo, wordmark, tagline);
 
-        // Right side: the form.
+        // Right side
         Label heading = new Label("Sign in to continue.");
         heading.getStyleClass().add("login-heading");
         heading.setPrefWidth(244);
@@ -89,14 +86,40 @@ public class LoginScreen extends StackPane {
         errorLabel.getStyleClass().add("login-error");
         errorLabel.setPrefWidth(244);
         errorLabel.relocate(458, 308);
+        form = new Group(heading, userRow, passRow, loginButton, errorLabel);
 
-        canvas.getChildren().addAll(logo, wordmark, tagline, heading, userRow, passRow, loginButton, errorLabel);
+        canvas.getChildren().addAll(art, brand, form);
+        canvas.setManaged(false);
+        getChildren().add(canvas);
 
-        Group scaled = new Group(canvas);
-        NumberBinding fit = Bindings.min(widthProperty().divide(W), heightProperty().divide(H));
-        scaled.scaleXProperty().bind(fit);
-        scaled.scaleYProperty().bind(fit);
-        getChildren().add(scaled);
+        setMinSize(0, 0);
+        setPrefSize(962, 555);
+        Rectangle clip = new Rectangle();
+        clip.widthProperty().bind(widthProperty());
+        clip.heightProperty().bind(heightProperty());
+        setClip(clip);
+    }
+
+    @Override
+    protected void layoutChildren() {
+        double scale = Math.min(getWidth() / W, getHeight() / H);
+        if (scale <= 0) {
+            return;
+        }
+        double width = getWidth() / scale;
+        double height = getHeight() / scale;
+        double extraX = width - W;
+        double extraY = height - H;
+
+        canvas.getTransforms().setAll(new Scale(scale, scale, 0, 0));
+        canvas.resizeRelocate(0, 0, width, height);
+
+        art.setTranslateX(extraX);
+        art.setTranslateY(extraY / 2);
+        brand.setTranslateX(extraX / 2);
+        brand.setTranslateY(extraY / 2);
+        form.setTranslateX(extraX);
+        form.setTranslateY(extraY / 2);
     }
 
     private void attemptLogin() {
@@ -109,7 +132,6 @@ public class LoginScreen extends StackPane {
         try {
             String displayName = gateway.login(username, password);
             errorLabel.setText("");
-            passwordField.clear();
             onSuccess.accept(displayName);
         } catch (ClinicException e) {
             errorLabel.setText(e.getMessage());
@@ -135,11 +157,11 @@ public class LoginScreen extends StackPane {
         return row;
     }
 
-    /** Two overlapping circles plus a block, merged into one cloud outline. */
+    /** Cloud outline whose body extends far enough to reach the window edges. */
     private static Shape cloud(double dx, double dy, Color color) {
         Shape upper = new Circle(582 + dx, 165 + dy, 168);
         Shape lower = new Circle(425 + dx, 335 + dy, 150);
-        Shape body = new Rectangle(425 + dx, 165, 400, 400);
+        Shape body = new Rectangle(425 + dx, 165, 3000, 3000);
         Shape cloud = Shape.union(Shape.union(upper, lower), body);
         cloud.setFill(color);
         cloud.setStroke(null);
@@ -152,7 +174,7 @@ public class LoginScreen extends StackPane {
             return Icons.of(Icons.HEART, 120, Theme.TEAL);
         }
         ImageView view = new ImageView(new Image(stream));
-        view.setFitWidth(180);
+        view.setFitWidth(210);
         view.setPreserveRatio(true);
         view.setSmooth(true);
         return view;
