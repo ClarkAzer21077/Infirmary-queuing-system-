@@ -1,0 +1,375 @@
+/* MediQu theme. Colors: teal #48BFC9, yellow #FFDD57, navy #1B2F55, mint #DCFAFC */
+
+.root {
+    -fx-font-family: "Aptos", "Segoe UI", "Helvetica Neue", Arial, sans-serif;
+    -fx-font-size: 14px;
+    -fx-focus-color: #26B5CB;
+    -fx-faint-focus-color: transparent;
+}
+
+.app-bg { -fx-background-color: #EEF0F5; }
+
+/* ---------- header ---------- */
+.header { -fx-background-color: #FFDD57; -fx-padding: 8 20 8 14; }
+.header-brand { -fx-font-size: 16px; -fx-font-weight: bold; -fx-text-fill: #1B2F55; }
+.header-welcome { -fx-font-size: 15px; -fx-text-fill: #1B2F55; }
+
+/* ---------- sidebar ---------- */
+.sidebar { -fx-background-color: #48BFC9; }
+.nav-item {
+    -fx-background-color: transparent;
+    -fx-background-radius: 20 0 0 20;
+    -fx-text-fill: #1B2F55;
+    -fx-font-size: 15px;
+    -fx-alignment: CENTER-LEFT;
+    -fx-graphic-text-gap: 10;
+    -fx-padding: 9 14;
+    -fx-cursor: hand;
+}
+.nav-item:hover { -fx-background-color: rgba(255,255,255,0.35); }
+.nav-item-active, .nav-item-active:hover { -fx-background-color: #CAD0DA; }
+.logout-bar {
+    -fx-background-color: #4A8F94;
+    -fx-background-radius: 0;
+    -fx-text-fill: #1B2F55;
+    -fx-font-size: 15px;
+    -fx-alignment: CENTER;
+    -fx-graphic-text-gap: 10;
+    -fx-pref-height: 52px;
+    -fx-cursor: hand;
+}
+.logout-bar:hover { -fx-background-color: #3F7A7F; }
+
+/* ---------- page ---------- */
+.page-title { -fx-font-size: 34px; -fx-font-weight: bold; -fx-text-fill: #1B2F55; }
+.notice { -fx-text-fill: #1E7B34; -fx-font-weight: bold; -fx-min-height: 20px; }
+
+/* ---------- buttons ---------- */
+.btn-primary {
+    -fx-background-color: #4A8F94;
+    -fx-background-radius: 20;
+    -fx-text-fill: #1B2F55;
+    -fx-font-size: 14px;
+    -fx-font-weight: bold;
+    -fx-padding: 7 18;
+    -fx-graphic-text-gap: 6;
+    -fx-cursor: hand;
+}
+.btn-primary:hover { -fx-background-color: #5BA5AA; }
+.btn-primary:pressed { -fx-background-color: #3F7A7F; }
+.btn-edit   { -fx-background-color: #A6FF1A; -fx-background-radius: 2; -fx-padding: 4; -fx-cursor: hand; }
+.btn-edit:hover { -fx-background-color: #C2FF63; }
+.btn-delete { -fx-background-color: #FF2A2A; -fx-background-radius: 2; -fx-padding: 4; -fx-cursor: hand; }
+.btn-delete:hover { -fx-background-color: #FF6060; }
+.btn-login {
+    -fx-background-color: #5FBCC0;
+    -fx-background-radius: 22;
+    -fx-text-fill: #17485A;
+    -fx-font-size: 21px;
+    -fx-font-weight: bold;
+    -fx-graphic-text-gap: 10;
+    -fx-cursor: hand;
+}
+.btn-login:hover { -fx-background-color: #4FAEB3; }
+
+/* ---------- search and filter ---------- */
+.search-field, .filter-box {
+    -fx-background-color: white;
+    -fx-background-radius: 20;
+    -fx-border-color: #48BFC9;
+    -fx-border-radius: 20;
+    -fx-background-insets: 0;
+    -fx-text-fill: #1B2F55;
+}
+.search-field { -fx-padding: 6 14; }
+.filter-box .arrow-button { -fx-background-color: transparent; }
+.filter-box > .list-cell { -fx-background-color: transparent; -fx-text-fill: #1B2F55; -fx-padding: 6 6 6 14; }
+
+/* ---------- tables ---------- */
+.record-table {
+    -fx-background-color: #DCFAFC;
+    -fx-background-insets: 0;
+    -fx-background-radius: 22;
+    -fx-padding: 6;
+}
+.record-table .column-header-background { -fx-background-color: #C9D0DA; -fx-background-radius: 20; }
+.record-table .column-header, .record-table .filler {
+    -fx-background-color: transparent;
+    -fx-border-color: transparent;
+    -fx-size: 38px;
+}
+.record-table .column-header .label { -fx-text-fill: #1B2F55; -fx-font-weight: bold; -fx-font-size: 14px; }
+.record-table .table-row-cell,
+.record-table .table-row-cell:odd,
+.record-table .table-row-cell:even {
+    -fx-background-color: transparent;
+    -fx-table-cell-border-color: transparent;
+    -fx-cell-size: 50px;
+}
+.record-table .table-row-cell:filled:hover { -fx-background-color: rgba(72,191,201,0.15); }
+.record-table .table-row-cell:filled:selected { -fx-background-color: rgba(72,191,201,0.30); }
+.record-table .table-cell {
+    -fx-text-fill: #1B2F55;
+    -fx-font-size: 14px;
+    -fx-alignment: CENTER-LEFT;
+    -fx-padding: 0 8;
+    -fx-border-color: transparent;
+    -fx-background-color: transparent;
+}
+.record-table .table-row-cell:filled:selected .table-cell { -fx-text-fill: #1B2F55; }
+.appointment-table .table-row-cell,
+.appointment-table .table-row-cell:odd,
+.appointment-table .table-row-cell:even { -fx-cell-size: 58px; }
+.status-cell { -fx-font-size: 12px; -fx-font-weight: bold; }
+.status-done    { -fx-text-fill: #1E7B34; }
+.status-ongoing { -fx-text-fill: #B25E00; }
+.status-pending { -fx-text-fill: #1B2F55; }
+.record-table .table-cell.status-done,
+.record-table .table-row-cell:filled:selected .table-cell.status-done       { -fx-text-fill: #1E7B34; -fx-font-size: 12px; -fx-font-weight: bold; }
+.record-table .table-cell.status-ongoing,
+.record-table .table-row-cell:filled:selected .table-cell.status-ongoing    { -fx-text-fill: #B25E00; -fx-font-size: 12px; -fx-font-weight: bold; }
+.record-table .table-cell.status-pending,
+.record-table .table-row-cell:filled:selected .table-cell.status-pending    { -fx-text-fill: #1B2F55; -fx-font-size: 12px; -fx-font-weight: bold; }
+.record-table .column-header.left-column .label { -fx-alignment: CENTER-LEFT; -fx-padding: 0 0 0 8; }
+.record-table .placeholder .label { -fx-text-fill: #4A8F94; -fx-font-size: 15px; }
+
+/* ---------- dashboard ---------- */
+.stat-panel { -fx-background-color: #CAD0DA; -fx-background-radius: 22; -fx-padding: 14; }
+.stat-card  { -fx-background-color: #48BFC9; -fx-background-radius: 22; -fx-padding: 14 22; }
+.stat-caption { -fx-font-size: 13px; -fx-font-weight: bold; -fx-text-fill: #1B2F55; }
+.stat-number  { -fx-font-size: 32px; -fx-font-weight: bold; -fx-text-fill: #1B2F55; }
+.upcoming-panel { -fx-background-color: #48BFC9; -fx-background-radius: 22; -fx-padding: 14 16; }
+.upcoming-heading { -fx-font-size: 13px; -fx-font-weight: bold; -fx-text-fill: #1B2F55; }
+.upcoming-row { -fx-background-color: #CAD0DA; -fx-background-radius: 22; -fx-padding: 10 16; }
+.upcoming-main { -fx-font-size: 14px; -fx-text-fill: #1B2F55; }
+.upcoming-sub  { -fx-font-size: 13px; -fx-text-fill: #34496F; }
+.upcoming-empty { -fx-text-fill: #1B2F55; -fx-font-size: 14px; }
+.upcoming-panel .scroll-pane, .upcoming-panel .scroll-pane > .viewport { -fx-background-color: transparent; }
+
+/* ---------- login ---------- */
+.login-root, .login-canvas { -fx-background-color: #DCFAFC; }
+.login-heading { -fx-font-size: 17px; -fx-font-weight: bold; -fx-text-fill: #1F4E5F; -fx-alignment: CENTER; }
+.login-wordmark { -fx-font-size: 48px; -fx-font-weight: bold; -fx-text-fill: #478B8F; }
+.login-tagline { -fx-font-size: 11px; -fx-text-fill: #3FAFBA; }
+.login-input {
+    -fx-background-color: #DCFAFC;
+    -fx-background-radius: 18;
+    -fx-background-insets: 0;
+    -fx-border-color: #26B5CB;
+    -fx-border-radius: 18;
+    -fx-border-width: 1.5;
+    -fx-text-fill: #1B2F55;
+    -fx-prompt-text-fill: #48BFC9;
+    -fx-font-size: 12px;
+    -fx-alignment: CENTER;
+}
+.login-icon-box {
+    -fx-background-color: #DCFAFC;
+    -fx-background-radius: 18;
+    -fx-border-color: #26B5CB;
+    -fx-border-radius: 18;
+    -fx-border-width: 1.5;
+}
+.login-error { -fx-font-size: 12px; -fx-font-weight: bold; -fx-text-fill: #B3261E; -fx-wrap-text: true; -fx-text-alignment: center; -fx-alignment: CENTER; }
+
+/* ---------- dialogs ---------- */
+.dialog-pane {
+    -fx-font-family: "Aptos", "Segoe UI", "Helvetica Neue", Arial, sans-serif;
+    -fx-font-size: 14px;
+    -fx-background-color: #EEF0F5;
+    -fx-focus-color: #26B5CB;
+    -fx-faint-focus-color: transparent;
+}
+.dialog-pane .label { -fx-text-fill: #1B2F55; }
+.dialog-pane .radio-button { -fx-text-fill: #1B2F55; }
+.dialog-pane .label.form-error { -fx-text-fill: #B3261E; -fx-font-weight: bold; -fx-wrap-text: true; }
+.dialog-pane .label.form-id { -fx-font-weight: bold; }
+.dialog-pane .button {
+    -fx-background-color: #4A8F94;
+    -fx-background-insets: 0;
+    -fx-background-radius: 18;
+    -fx-text-fill: #1B2F55;
+    -fx-font-weight: bold;
+    -fx-padding: 6 18;
+    -fx-cursor: hand;
+}
+.dialog-pane .button:hover { -fx-background-color: #5BA5AA; }
+.dialog-pane .button:cancel { -fx-background-color: #C9D0DA; }
+
+/* ===== Depth shadows ===== */
+.header {
+    -fx-effect: dropshadow(gaussian, rgba(0,0,0,0.25), 14, 0.1, 0, 4);
+}
+
+.button {
+    -fx-effect: dropshadow(gaussian, rgba(0,0,0,0.20), 8, 0.05, 0, 3);
+}
+.button:hover {
+    -fx-effect: dropshadow(gaussian, rgba(0,0,0,0.30), 14, 0.08, 0, 5);
+}
+.button:pressed {
+    -fx-effect: dropshadow(gaussian, rgba(0,0,0,0.20), 4, 0.05, 0, 1);
+}
+
+.text-field, .combo-box, .date-picker {
+    -fx-effect: dropshadow(gaussian, rgba(0,0,0,0.12), 6, 0.05, 0, 2);
+}
+
+.table-view, .card-shadow {
+    -fx-effect: dropshadow(gaussian, rgba(0,0,0,0.22), 18, 0.08, 0, 6);
+}
+
+/* Dashboard 3D */
+.depth-panel {
+    -fx-effect: dropshadow(gaussian, rgba(0,0,0,0.30), 24, 0.10, 0, 10);
+}
+
+.depth-card {
+    -fx-effect: dropshadow(gaussian, rgba(0,0,0,0.35), 12, 0.15, 0, 6);
+}
+
+.depth-card:hover {
+    -fx-effect: dropshadow(gaussian, rgba(0,0,0,0.40), 18, 0.15, 0, 9);
+    -fx-translate-y: -3;
+}
+
+/* Loading bar */
+.loading-bar {
+    -fx-pref-height: 8;
+}
+.loading-bar > .track {
+    -fx-background-color: rgba(0,0,0,0.08);
+    -fx-background-radius: 0;
+}
+.loading-bar > .bar {
+    -fx-background-color: #49BFCA;
+    -fx-background-insets: 0;
+    -fx-background-radius: 0 6 6 0;
+    -fx-padding: 4;
+}
+
+/* ===== Fancy sidebar ===== */
+.fancy-sidebar {
+    -fx-background-color: linear-gradient(to bottom, #4FC9D3, #23808F);
+}
+
+.fancy-sidebar .button {
+    -fx-effect: null;
+    -fx-cursor: hand;
+    -fx-font-size: 15px;
+}
+
+.fancy-sidebar .button:hover {
+    -fx-effect: dropshadow(gaussian, rgba(0,0,0,0.25), 12, 0.05, 0, 4);
+}
+
+.fancy-sidebar .button:pressed {
+    -fx-effect: null;
+}
+
+/* ===== Upcoming appointments: shaded texture ===== */
+.upcoming-panel {
+    -fx-background-color:
+        linear-gradient(to bottom right, #5CD0DA, #2F98A6),
+        linear-gradient(from 0px 0px to 8px 8px, repeat,
+            rgba(255,255,255,0.10) 0%, rgba(255,255,255,0.10) 25%,
+            transparent 25%, transparent 100%);
+    -fx-background-radius: 26;
+    -fx-padding: 18;
+    -fx-effect: dropshadow(gaussian, rgba(0,0,0,0.32), 22, 0.10, 0, 8);
+}
+
+.upcoming-panel .scroll-pane,
+.upcoming-panel .scroll-pane > .viewport,
+.upcoming-panel .scroll-pane > .viewport > .content {
+    -fx-background-color: transparent;
+    -fx-background: transparent;
+}
+
+.upcoming-panel .scroll-pane > .viewport > .content {
+    -fx-padding: 6 10 14 6;
+}
+
+.upcoming-row {
+    -fx-background-color: linear-gradient(to bottom, #FFFFFF, #DDE3EA);
+    -fx-background-radius: 16;
+    -fx-border-color: rgba(255,255,255,0.8);
+    -fx-border-radius: 16;
+    -fx-padding: 12 16 12 16;
+    -fx-effect: dropshadow(gaussian, rgba(0,0,0,0.28), 10, 0.08, 0, 4);
+}
+
+.upcoming-row:hover {
+    -fx-translate-y: -2;
+    -fx-effect: dropshadow(gaussian, rgba(0,0,0,0.35), 14, 0.10, 0, 7);
+}
+
+/* ===== Dashboard cards: shaded texture ===== */
+.stat-card {
+    -fx-background-color:
+        linear-gradient(to bottom right, #62D5DF, #2F98A6),
+        linear-gradient(from 0px 0px to 8px 8px, repeat,
+            rgba(255,255,255,0.12) 0%, rgba(255,255,255,0.12) 25%,
+            transparent 25%, transparent 100%);
+    -fx-background-radius: 26;
+}
+
+/* ===== Patients and Doctors tables ===== */
+.table-view {
+    -fx-background-color: white;
+    -fx-background-radius: 16;
+    -fx-padding: 8;
+    -fx-effect: dropshadow(gaussian, rgba(0,0,0,0.28), 20, 0.08, 0, 8);
+}
+
+.table-view .column-header-background {
+    -fx-background-color: linear-gradient(to bottom, #FFE580, #FFD23F);
+    -fx-background-radius: 10 10 0 0;
+}
+
+.table-view .column-header,
+.table-view .filler {
+    -fx-background-color: transparent;
+    -fx-size: 42;
+}
+
+.table-view .column-header .label {
+    -fx-text-fill: #1C2D55;
+    -fx-font-weight: bold;
+}
+
+.table-row-cell {
+    -fx-background-color: white;
+    -fx-cell-size: 44;
+}
+
+.table-row-cell:odd {
+    -fx-background-color: #EAF8FA;
+}
+
+.table-row-cell:filled:hover {
+    -fx-background-color: #CDEFF3;
+}
+
+.table-row-cell:filled:selected {
+    -fx-background-color: #2F98A6;
+}
+
+.table-row-cell .table-cell {
+    -fx-text-fill: #1C2D55;
+}
+
+.table-row-cell:filled:selected .table-cell {
+    -fx-text-fill: white;
+}
+
+/* ===== Soft glow instead of lines ===== */
+.stat-card,
+.upcoming-panel {
+    -fx-background-color:
+        linear-gradient(to bottom right, #5FD0DA, #2F97A5),
+        radial-gradient(center 15% 0%, radius 80%,
+            rgba(255,255,255,0.35), transparent);
+    -fx-background-insets: 0;
+    -fx-background-radius: 26;
+}
