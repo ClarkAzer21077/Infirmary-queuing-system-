@@ -55,9 +55,11 @@ public class DashboardScreen extends BaseScreen {
         HBox appointmentsCard = new HBox(14, Icons.of(Icons.APPOINTMENTS, 54, Theme.NAVY), appointmentText);
         appointmentsCard.setAlignment(Pos.CENTER_LEFT);
         appointmentsCard.getStyleClass().add("stat-card");
+        appointmentsCard.getStyleClass().add("depth-card");
 
         GridPane stats = new GridPane();
         stats.getStyleClass().add("stat-panel");
+        stats.getStyleClass().add("depth-panel");
         stats.setHgap(14);
         stats.setVgap(14);
         ColumnConstraints half = new ColumnConstraints();
@@ -79,6 +81,7 @@ public class DashboardScreen extends BaseScreen {
         VBox.setVgrow(scroll, Priority.ALWAYS);
         VBox upcoming = new VBox(8, heading, scroll);
         upcoming.getStyleClass().add("upcoming-panel");
+        upcoming.getStyleClass().add("depth-panel");
         VBox.setVgrow(upcoming, Priority.ALWAYS);
 
         VBox body = new VBox(14, stats, upcoming);
@@ -147,6 +150,7 @@ public class DashboardScreen extends BaseScreen {
         HBox card = new HBox(14, Icons.of(iconPath, 54, Theme.NAVY), new VBox(0, caption(captionText), patientCountStyle(value)));
         card.setAlignment(Pos.CENTER_LEFT);
         card.getStyleClass().add("stat-card");
+        card.getStyleClass().add("depth-card");
         return card;
     }
 

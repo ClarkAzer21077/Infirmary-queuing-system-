@@ -2,10 +2,11 @@ package com.infirmary.view.components;
 
 import javafx.geometry.Pos;
 import javafx.scene.control.Label;
+import javafx.scene.image.Image;
+import javafx.scene.image.ImageView;
 import javafx.scene.layout.HBox;
 import javafx.scene.layout.Priority;
 import javafx.scene.layout.Region;
-import javafx.scene.layout.StackPane;
 import javafx.scene.paint.Color;
 
 /** Yellow top bar: logo, app name, and "Welcome, user!". */
@@ -14,12 +15,18 @@ public class Header extends HBox {
 
     public Header(String userName) {
         getStyleClass().add("header");
+        setViewOrder(-2); // keeps the header shadow above the page
         setAlignment(Pos.CENTER_LEFT);
         setSpacing(8);
 
-        StackPane logo = new StackPane(
-                Icons.of(Icons.HEART, 36, Theme.TEAL),
-                Icons.of(Icons.PLUS, 16, Color.WHITE));
+        ImageView logo = new ImageView(new Image(
+                Header.class.getResourceAsStream("/com/infirmary/view/logo.png"),
+                200, 200, true, true));
+        logo.setFitWidth(52);
+        logo.setFitHeight(52);
+        logo.setPreserveRatio(true);
+        logo.setSmooth(true);
+
         Label brand = new Label("MediQu");
         brand.getStyleClass().add("header-brand");
 
