@@ -30,7 +30,7 @@ and support a more systematic approach to patient appointment management.
 - Git (optional)
 - Internet connection for the first setup
 
-## --- How to Run ---
+## How to Run?
 ### Option 1: Clone with Git
 1. Clone the repository:
    ```
@@ -64,9 +64,9 @@ Infirmary-queuing-system-/
 ## Team Members
 | Name | Role |
 |---|---|
-| (NAVE, Gabriela Mae C.) | Technical Writer/Documentation Coordinator, Logo Designer, GUI/Frontend Contributor |
-| (MARAYAG, Azer Clark Azer A.) | (Project Lead/Integration, Backend Developer, Integration Specialist) |
-| (ANSELMO, Miguel Benjamin C.) | (Frontend Developer, UI Designer) |
-| (NUEVA, Gwayne B.) | (Database, Backend Developer) |
-| (SACLOLO, Samuel Jacob A.) | (GUI Developer, Frontend Developer) |
-| (TURINGAN, Ashtoinne Kyle M.) | (Logic and Integration, Frontend Developer) |
+| NAVE, Gabriela Mae C. | Technical Writer/Documentation Coordinator, Logo Designer, GUI/Frontend Contributor |
+| MARAYAG, Azer Clark Azer A. | Project Lead/Integration, Backend Developer, Integration Specialist |
+| ANSELMO, Miguel Benjamin C. | Frontend Developer, UI Designer |
+| NUEVA, Gwayne B. | Database, Backend Developer |
+| SACLOLO, Samuel Jacob A. | GUI Developer, Frontend Developer |
+| TURINGAN, Ashtoinne Kyle M. | Logic and Integration, Frontend Developer |
