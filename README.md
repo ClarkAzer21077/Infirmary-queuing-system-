@@ -27,10 +27,12 @@ and support a more systematic approach to patient appointment management.
 - VSCode
 
 ## Requirements
-- Java Development Kit (JDK), using the version set in `pom.xml`
-- Visual Studio Code with the Extension Pack for Java
-- Git (optional)
-- Internet connection for the first setup
+- Java Development Kit (JDK) – Using the version specified in `pom.xml`.
+- Visual Studio Code (VS Code) – With the Extension Pack for Java installed.
+- Apache Maven – For project dependency management and build automation.
+- PostgreSQL – For database management and storage of patient, doctor, and appointment records.
+- PostgreSQL Database Driver (JDBC) – For establishing connectivity between the Java application and PostgreSQL database.
+- Git – For version control and project repository management (optional).
 
 ## How to Run?
 ### Option 1: Clone with Git
