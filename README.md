@@ -1,4 +1,6 @@
-# MediQu: Infirmary Queuing System - Brief Description
+# MediQu: Infirmary Queuing System
+
+## Brief Description
 MediQu is a desktop-based clinic appointment and queuing management system developed using Java and JavaFX. 
 It is designed to facilitate the efficient management of clinic operations by providing a centralized platform for handling patient records, 
 doctor information, and appointment schedules. The system aims to streamline appointment processing, improve queue management, 
