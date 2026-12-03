@@ -3,7 +3,11 @@ CREATE TABLE IF NOT EXISTS patients (
     first_name VARCHAR(200) NOT NULL,
     last_name VARCHAR(200) NOT NULL,
     birth_date DATE NOT NULL,
-    contact_number VARCHAR(20) NOT NULL
+    contact_number VARCHAR(20) NOT NULL,
+    full_name VARCHAR(60),
+    age INTEGER,
+    gender VARCHAR(20),
+    address VARCHAR(100)
 );
 
 CREATE TABLE IF NOT EXISTS doctors (
@@ -12,7 +16,11 @@ CREATE TABLE IF NOT EXISTS doctors (
     last_name VARCHAR(200) NOT NULL,
     birth_date DATE NOT NULL,
     contact_number VARCHAR(20) NOT NULL,
-    specialization VARCHAR(100) NOT NULL
+    specialization VARCHAR(100) NOT NULL,
+    full_name VARCHAR(60),
+    age INTEGER,
+    gender VARCHAR(20),
+    address VARCHAR(100)
 );
 
 CREATE TABLE IF NOT EXISTS users (
@@ -27,7 +35,7 @@ CREATE TABLE IF NOT EXISTS appointments (
     doctor_id INTEGER NOT NULL,
     appointment_date DATE NOT NULL,
     appointment_time TIME NOT NULL,
-    status VARCHAR(20) NOT NULL DEFAULT 'NORMAL',
+    status VARCHAR(20) NOT NULL DEFAULT 'PENDING',
     priority_level VARCHAR(20) NOT NULL DEFAULT 'NORMAL',
 
     CONSTRAINT fk_appointment_patient FOREIGN KEY (patient_id) REFERENCES patients(patient_id),
@@ -41,3 +49,14 @@ CREATE INDEX IF NOT EXISTS idx_appointments_patient ON appointments(patient_id);
 CREATE INDEX IF NOT EXISTS idx_appointments_doctor ON appointments(doctor_id);
 CREATE INDEX IF NOT EXISTS idx_appointments_date ON appointments(appointment_date);
 CREATE INDEX IF NOT EXISTS idx_appointments_status ON appointments(status);
+ALTER TABLE patients ADD COLUMN IF NOT EXISTS full_name VARCHAR(60);
+ALTER TABLE patients ADD COLUMN IF NOT EXISTS age INTEGER;
+ALTER TABLE patients ADD COLUMN IF NOT EXISTS gender VARCHAR(20);
+ALTER TABLE patients ADD COLUMN IF NOT EXISTS address VARCHAR(100);
+ALTER TABLE doctors ADD COLUMN IF NOT EXISTS full_name VARCHAR(60);
+ALTER TABLE doctors ADD COLUMN IF NOT EXISTS age INTEGER;
+ALTER TABLE doctors ADD COLUMN IF NOT EXISTS gender VARCHAR(20);
+ALTER TABLE doctors ADD COLUMN IF NOT EXISTS address VARCHAR(100);
+ALTER TABLE appointments ALTER COLUMN status SET DEFAULT 'PENDING';
+CREATE UNIQUE INDEX IF NOT EXISTS uq_appointments_doctor_slot
+    ON appointments(doctor_id, appointment_date, appointment_time);

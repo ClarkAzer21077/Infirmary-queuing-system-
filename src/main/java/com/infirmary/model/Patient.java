@@ -8,11 +8,18 @@ public class Patient extends Person {
 
     //constructor
     public Patient(int patientId, String firstName, String lastName, LocalDate birthDate, String contactNumber) {
+        this(patientId, firstName, lastName, birthDate, contactNumber, null, null, null, null);
+    }
+
+    public Patient(int patientId, String firstName, String lastName, LocalDate birthDate,
+                   String contactNumber, String displayName, Integer age, String gender,
+                   String address) {
         super(
-            Objects.requireNonNull(firstName, "First name is required"),
-            Objects.requireNonNull(lastName, "Last name is required"),
-            Objects.requireNonNull(birthDate, "Birth date is required"),
-            Objects.requireNonNull(contactNumber, "Contact number is required")
+                Objects.requireNonNull(firstName, "First name is required"),
+                Objects.requireNonNull(lastName, "Last name is required"),
+                Objects.requireNonNull(birthDate, "Birth date is required"),
+                Objects.requireNonNull(contactNumber, "Contact number is required"),
+                displayName, age, gender, address
         );
         this.patientId = patientId;
     }

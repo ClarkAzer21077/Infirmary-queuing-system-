@@ -5,9 +5,9 @@ import java.util.List;
 /**
  * Everything the screens need from the rest of the system, in one place.
  *
- * INTEGRATION: the backend people implement this interface once, by calling their
- * PatientService / DoctorService / AppointmentService. No screen has to change.
- * Until then, InMemoryClinicGateway lets the UI run on its own.
+ * The screens depend on this interface rather than a specific persistence backend.
+ * JdbcClinicGateway connects the UI to PostgreSQL; InMemoryClinicGateway remains
+ * available for local demos and tests.
  *
  * Save methods: a record with no id is created, a record with an id is updated.
  * Every method may throw ClinicException; the UI shows its message in an alert.

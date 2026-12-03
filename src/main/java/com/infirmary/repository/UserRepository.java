@@ -65,4 +65,55 @@ public class UserRepository {
 
         return Optional.empty();
     }
+
+    public Optional<User> findById(int id) throws SQLException {
+        String sql = """
+                SELECT user_id, username, password_hash
+                FROM users
+                WHERE user_id = ?
+                """;
+
+        try (Connection connection = DatabaseConnection.getConnection();
+             PreparedStatement statement = connection.prepareStatement(sql)) {
+            statement.setInt(1, id);
+
+            try (ResultSet result = statement.executeQuery()) {
+                if (result.next()) {
+                    return Optional.of(new User(
+                            result.getInt("user_id"),
+                            result.getString("username"),
+                            result.getString("password_hash")
+                    ));
+                }
+            }
+        }
+
+        return Optional.empty();
+    }
+
+    public boolean update(User user) throws SQLException {
+        String sql = """
+                UPDATE users
+                SET username = ?, password_hash = ?
+                WHERE user_id = ?
+                """;
+
+        try (Connection connection = DatabaseConnection.getConnection();
+             PreparedStatement statement = connection.prepareStatement(sql)) {
+            statement.setString(1, user.getUsername());
+            statement.setString(2, user.getPasswordHash());
+            statement.setInt(3, user.getUserId());
+            return statement.executeUpdate() > 0;
+        }
+    }
+
+    public boolean delete(int id) throws SQLException {
+        String sql = "DELETE FROM users WHERE user_id = ?";
+
+        try (Connection connection = DatabaseConnection.getConnection();
+             PreparedStatement statement = connection.prepareStatement(sql)) {
+            statement.setInt(1, id);
+            return statement.executeUpdate() > 0;
+        }
+    }
 }

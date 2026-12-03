@@ -4,6 +4,7 @@ import com.infirmary.view.components.Dialogs;
 import com.infirmary.view.components.Theme;
 import com.infirmary.view.gateway.ClinicGateway;
 import com.infirmary.view.gateway.InMemoryClinicGateway;
+import com.infirmary.view.gateway.JdbcClinicGateway;
 import com.infirmary.view.screens.LoginScreen;
 
 import javafx.animation.FadeTransition;
@@ -35,12 +36,18 @@ public class MediQuApp extends Application {
         stage.show();
     }
 
-    /**
-     * INTEGRATION POINT: return the gateway that talks to the real services here.
-     * The in-memory one is only for running the UI on its own.
-     */
+    /** Creates the configured persistence gateway. */
     protected ClinicGateway createGateway() {
-        return new InMemoryClinicGateway();
+        String storage = System.getenv("MEDIQU_STORAGE");
+        if (storage == null || storage.isBlank()
+                || "postgres".equalsIgnoreCase(storage)) {
+            return new JdbcClinicGateway();
+        }
+        if ("local".equalsIgnoreCase(storage)) {
+            return new InMemoryClinicGateway();
+        }
+        throw new IllegalStateException(
+                "MEDIQU_STORAGE must be either 'postgres' or 'local'.");
     }
 
         private void showLogin() {

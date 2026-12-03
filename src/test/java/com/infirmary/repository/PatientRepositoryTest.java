@@ -3,8 +3,10 @@ package com.infirmary.repository;
 import com.infirmary.model.Patient;
 
 import org.junit.jupiter.api.AfterEach;
+import org.junit.jupiter.api.BeforeAll;
 import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.Test;
+import org.junit.jupiter.api.condition.EnabledIfEnvironmentVariable;
 
 import java.sql.SQLException;
 import java.time.LocalDate;
@@ -14,7 +16,13 @@ import java.util.Optional;
 
 import static org.junit.jupiter.api.Assertions.*;
 
+@EnabledIfEnvironmentVariable(named = "RUN_DB_TESTS", matches = "true")
 class PatientRepositoryTest {
+
+    @BeforeAll
+    static void requireTestDatabase() {
+        DatabaseTestSupport.requireDedicatedTestDatabase();
+    }
 
     private final PatientRepository repository = new PatientRepository();
 

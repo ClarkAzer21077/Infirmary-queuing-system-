@@ -15,8 +15,8 @@ public class PatientRepository {
 
         String sql = """
                 INSERT INTO patients
-                (first_name, last_name, birth_date, contact_number)
-                VALUES (?, ?, ?, ?)
+                (first_name, last_name, birth_date, contact_number, full_name, age, gender, address)
+                VALUES (?, ?, ?, ?, ?, ?, ?, ?)
                 RETURNING patient_id
                 """;
 
@@ -28,6 +28,10 @@ public class PatientRepository {
             statement.setString(2, patient.getLastName());
             statement.setDate(3, Date.valueOf(patient.getBirthDate()));
             statement.setString(4, patient.getContactNumber());
+            statement.setString(5, patient.getDisplayName());
+            statement.setObject(6, patient.getAge(), Types.INTEGER);
+            statement.setString(7, patient.getGender());
+            statement.setString(8, patient.getAddress());
 
             try (ResultSet result = statement.executeQuery()) {
                 if (result.next()) {
@@ -36,7 +40,11 @@ public class PatientRepository {
                         patient.getFirstName(),
                         patient.getLastName(),
                         patient.getBirthDate(),
-                        patient.getContactNumber()
+                        patient.getContactNumber(),
+                        patient.getDisplayName(),
+                        patient.getAge(),
+                        patient.getGender(),
+                        patient.getAddress()
                     );
                 }
             }
@@ -100,7 +108,11 @@ public class PatientRepository {
                 SET first_name = ?,
                     last_name = ?,
                     birth_date = ?,
-                    contact_number = ?
+                    contact_number = ?,
+                    full_name = ?,
+                    age = ?,
+                    gender = ?,
+                    address = ?
                 WHERE patient_id = ?
                 """;
 
@@ -112,7 +124,11 @@ public class PatientRepository {
             statement.setString(2, patient.getLastName());
             statement.setDate(3, Date.valueOf(patient.getBirthDate()));
             statement.setString(4, patient.getContactNumber());
-            statement.setInt(5, patient.getPatientId());
+            statement.setString(5, patient.getDisplayName());
+            statement.setObject(6, patient.getAge(), Types.INTEGER);
+            statement.setString(7, patient.getGender());
+            statement.setString(8, patient.getAddress());
+            statement.setInt(9, patient.getPatientId());
 
             return statement.executeUpdate() > 0;
         }
@@ -144,7 +160,11 @@ public class PatientRepository {
             result.getString("first_name"),
             result.getString("last_name"),
             result.getDate("birth_date").toLocalDate(),
-            result.getString("contact_number")
+            result.getString("contact_number"),
+            result.getString("full_name"),
+            result.getObject("age", Integer.class),
+            result.getString("gender"),
+            result.getString("address")
         );
     }
 }

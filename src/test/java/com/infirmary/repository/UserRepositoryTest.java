@@ -4,8 +4,10 @@ import com.infirmary.database.DatabaseConnection;
 import com.infirmary.model.User;
 
 import org.junit.jupiter.api.AfterEach;
+import org.junit.jupiter.api.BeforeAll;
 import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.Test;
+import org.junit.jupiter.api.condition.EnabledIfEnvironmentVariable;
 
 import java.sql.Connection;
 import java.sql.PreparedStatement;
@@ -15,7 +17,13 @@ import java.util.UUID;
 
 import static org.junit.jupiter.api.Assertions.*;
 
+@EnabledIfEnvironmentVariable(named = "RUN_DB_TESTS", matches = "true")
 class UserRepositoryTest {
+
+    @BeforeAll
+    static void requireTestDatabase() {
+        DatabaseTestSupport.requireDedicatedTestDatabase();
+    }
 
     private UserRepository userRepository;
     private String testUsername;
@@ -67,5 +75,37 @@ class UserRepositoryTest {
                 userRepository.findByUsername(testUsername);
 
         assertTrue(result.isEmpty());
+    }
+
+    @Test
+    void shouldFindUserById() throws SQLException {
+        User savedUser = userRepository.save(
+                new User(0, testUsername, "test_password_hash"));
+
+        Optional<User> result = userRepository.findById(savedUser.getUserId());
+
+        assertTrue(result.isPresent());
+        assertEquals(testUsername, result.get().getUsername());
+    }
+
+    @Test
+    void shouldUpdateAndDeleteUser() throws SQLException {
+        User savedUser = userRepository.save(
+                new User(0, testUsername, "test_password_hash"));
+
+        try {
+            savedUser.setPasswordHash("updated_test_password_hash");
+            assertTrue(userRepository.update(savedUser));
+            assertEquals(
+                    "updated_test_password_hash",
+                    userRepository.findById(savedUser.getUserId())
+                            .orElseThrow().getPasswordHash()
+            );
+
+            assertTrue(userRepository.delete(savedUser.getUserId()));
+            assertTrue(userRepository.findById(savedUser.getUserId()).isEmpty());
+        } finally {
+            userRepository.delete(savedUser.getUserId());
+        }
     }
 }

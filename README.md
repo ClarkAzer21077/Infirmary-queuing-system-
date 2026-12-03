@@ -53,6 +53,15 @@ and support a more systematic approach to patient appointment management.
 2. Open `src/main/java/com/infirmary/view/Launcher.java`.
 3. Click **Run** above the `main` method.
 
+## Data Storage
+The JavaFX interface uses PostgreSQL by default through `JdbcClinicGateway`.
+Configure `DB_URL`, `DB_USER`, and `DB_PASSWORD` before signing in. Run
+`database/schema/create_tables.sql` and optionally
+`database/seed/insert_sample_data.sql`; the sample data retains the demo login
+(`admin` / `admin123`). To use the previous local-file backend instead, set
+`MEDIQU_STORAGE=local`. Existing local-file records are not imported
+automatically into PostgreSQL.
+
 
 ## Project Structure
 ```
