@@ -62,12 +62,29 @@ Configure `DB_URL`, `DB_USER`, and `DB_PASSWORD` before signing in. Run
 `MEDIQU_STORAGE=local`. Existing local-file records are not imported
 automatically into PostgreSQL.
 
+## Package for Windows
+On Windows with JDK 21, run this from the project root in PowerShell:
+
+```powershell
+.\packaging\package-windows.cmd
+```
+
+This creates `target/jpackage/MediQu-portable.zip`. Extract it and launch
+`MediQu\MediQu.exe`; Java and the MediQu Windows icon are bundled. To create an
+MSI installer instead, install WiX Toolset 3 with administrator privileges and run
+`.\packaging\package-windows.cmd msi`.
+
+PostgreSQL is not bundled. The presentation PC must have access to a configured
+database and the `DB_URL`, `DB_USER`, and `DB_PASSWORD` environment variables;
+never package a database password in the application.
+
 
 ## Project Structure
 ```
 Infirmary-queuing-system-/
 ├── database/       Database files
 ├── docs/           Project documentation
+├── packaging/      Windows packaging script
 ├── src/            Source code and resources
 ├── .env.example    Sample configuration
 ├── pom.xml         Maven configuration
